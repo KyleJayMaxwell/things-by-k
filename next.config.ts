@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
   images: {
+    // Vercel's free plan includes 5,000 image transformations a month, and every
+    // resized copy costs one each time its cache runs out. Photo URLs never change
+    // (uploads get a new file name, hero photos are content-hashed), so keep each
+    // copy for 31 days instead of Next's default 4 hours.
+    minimumCacheTTL: 2678400,
+    // Fewer widths means fewer copies of each photo. 3840 stays for the full-screen
+    // hero on Retina and phone screens; 384 covers the small thumbnails at 3x.
+    deviceSizes: [640, 828, 1080, 1920, 3840],
+    imageSizes: [64, 128, 256, 384],
     // 90 is used by the full-screen hero photos so they stay crisp
     qualities: [75, 90],
     // `npm run dev:mock` serves photos from localhost, which the image optimizer won't fetch
